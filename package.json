@@ -1,0 +1,12 @@
+{
+  "name": "marley-videos",
+  "version": "1.0.0",
+  "description": "Portal de vídeos com embeds",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
