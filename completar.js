@@ -17,9 +17,9 @@ function duracao(s) {
   if (h || m || seg) return (60*h+m) + ':' + String(seg).padStart(2,'0');
 }
 
-function importar(html) {
+function importar(html, meta, categoria) {
   const links = [...html.matchAll(/<a\b[^>]*\bhref=["'](?:https:\/\/www\.xvideos\.com)?\/video\.([a-z0-9]+)\/[^"']*["'][^>]*>/gi)];
-  for (let i = 0; i < links.length && lista.length < 100; i++) {
+  for (let i = 0; i < links.length && lista.length < meta; i++) {
     const link = links[i], xvId = link[1];
     if (ids.has(xvId)) continue;
     let fim = i+1;
@@ -30,22 +30,35 @@ function importar(html) {
     const duration = duracao(texto(bloco.match(/class=["'][^"']*\bduration\b[^"']*["'][^>]*>([^<]+)/i)?.[1] || ''));
     if (!title || !duration || titulos.has(title.toLowerCase())) continue;
     if (/teen|young|child|minor|school|kid|underage|rape|forced|hidden cam|leak|incest|barely|novinha|menor|colegial|vazad|estupro|dormindo|drunk|sleeping|bestial|zoophil/i.test(title)) continue;
+    if (categoria && !/\b(?:busty|buxom|bigtits|bigboobs|bigbreasts|tetonas?|peitudas?|(?:big|huge|large|massive|giant|jumbo|enormous|gigantic|biggest|mega|oversized)[\s-]+(?:\w+[\s-]+){0,3}(?:boobs?|tits?|breasts?|titties|knockers|melons|bust|jugs))\b/i.test(title)) continue;
+    if (categoria && /petite teen|preteen|loli|jailbait|non.consensual|unconscious|blackmail|spycam|revenge|molest|abuse|voyeur|candid|passed out|drugged|secretly|hidden|highschool|daughter|step.?sis|sister|mommy|brother|father|daddy|stepson|schoolgirl|missing|stolen|incapacitated|desmaiada|escondid|flagra|infantil/i.test(title)) continue;
     ids.add(xvId);
     titulos.add(title.toLowerCase());
-    lista.push({id:String(lista.length+1),title,duration,xvId,thumb:'/api/capa?id='+xvId});
+    lista.push({id:String(lista.length+1),title,duration,xvId,thumb:'/api/capa?id='+xvId, categoria});
   }
 }
 
 async function completar() {
-  for (let n=0; n<6 && lista.length<100; n++) {
-    const res = await fetch('https://www.xvideos.com/' + (n ? 'new/' + n : ''), {
-      signal:AbortSignal.timeout(8000), headers:{Accept:'text/html'}
-    });
-    if (!res.ok) throw Error('Fonte indisponível: HTTP ' + res.status);
-    importar(await res.text());
-    console.log('Itens únicos:', lista.length);
+  for (const [meta, categoria] of [[100, undefined], [200, 'Big Boobs']]) {
+    for (let n=0; n<10 && lista.length<meta; n++) {
+      const url = new URL('https://www.xvideos.com/');
+      if (categoria) {
+        url.searchParams.set('k', categoria.toLowerCase());
+        if (n) url.searchParams.set('p', n);
+      } else if (n) url.pathname = '/new/' + n;
+      const res = await fetch(url, {
+        signal:AbortSignal.timeout(8000), headers:{Accept:'text/html'}
+      });
+      if (!res.ok) throw Error('Fonte indisponível: HTTP ' + res.status);
+      importar(await res.text(), meta, categoria);
+      console.log('Itens únicos:', lista.length);
+    }
+    if (lista.length < meta) throw Error('Catálogo incompleto. Publicação cancelada.');
   }
-  if (lista.length !== 100 || ids.size !== 100) throw Error('Catálogo incompleto. Publicação cancelada.');
+  if (lista.length !== 200 || ids.size !== 200 || titulos.size !== 200 ||
+      lista.filter(v => v.categoria === 'Big Boobs').length !== 100) {
+    throw Error('Quantidade ou categoria inválida.');
+  }
   fs.writeFileSync('catalogo.json', JSON.stringify(lista,null,2)+'\n');
 }
 if (require.main === module) completar().catch(e => {console.error(e.message);process.exitCode=1;});

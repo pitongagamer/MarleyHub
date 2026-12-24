@@ -327,7 +327,7 @@
     }
 
     /* PAGINAÇÃO */
-    #paginas { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+    #paginas { max-width: 600px; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
     #paginas button {
       cursor:pointer; color:#eee; background:#1e1e1e; border:1px solid #424242;
       border-radius:8px; min-width:42px; min-height:44px; font-size:15px; font-weight:bold;
@@ -338,8 +338,13 @@
     #paginas button:disabled { opacity:.4; cursor:default; }
     @media(max-width:620px) {
       #paginas { display:grid; grid-template-columns:repeat(5,1fr); width:min(100%,340px); }
-      #paginas button:first-child { grid-column:1/4; grid-row:3; }
-      #paginas button:last-child { grid-column:4/6; grid-row:3; }
+      #paginas button:first-child { grid-column:1/4; order:1; }
+      #paginas button:last-child { grid-column:4/6; order:1; }
+    }
+    @media (min-width:621px) {
+      #paginas { display:grid; grid-template-columns:repeat(10,1fr); }
+      #paginas button:first-child { grid-column:1/6; order:1; }
+      #paginas button:last-child { grid-column:6/11; order:1; }
     }
     .pagination-area {
       display: flex;
@@ -548,6 +553,7 @@
 
   <nav class="main-nav" aria-label="Catálogo">
     <a href="#inicio" class="active">Início</a>
+    <a href="#big-boobs">Big Boobs</a>
     <a href="#videos">Todos os vídeos</a>
     <a href="#curtos">Até 15 min</a>
     <a href="#longos">Acima de 15 min</a>
@@ -693,6 +699,7 @@
 
     const secoes = {
       '#inicio': 'Vídeos em Destaque',
+      '#big-boobs': 'Big Boobs',
       '#videos': 'Todos os vídeos',
       '#curtos': 'Até 15 min',
       '#longos': 'Acima de 15 min'
@@ -713,7 +720,8 @@
         const segundos = video.duration.split(':').reduce((n, parte) => n * 60 + Number(parte), 0);
         if (secao === '#curtos' && segundos > 900) return false;
         if (secao === '#longos' && segundos <= 900) return false;
-        return normalizar(video.title).includes(termo);
+        if (secao === '#big-boobs' && video.categoria !== 'Big Boobs') return false;
+        return normalizar(video.title + ' ' + (video.categoria || '')).includes(termo);
       });
       const total = Math.ceil(resultados.length / porPagina);
       if (!Number.isInteger(paginaAtual) || paginaAtual < 1 || paginaAtual > total) paginaAtual = 1;

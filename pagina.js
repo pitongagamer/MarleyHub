@@ -20,6 +20,7 @@ module.exports = function paginaDeVideos(valor = '1') {
     duration: vid.duration,
     xvId: vid.xvId,
     url: `https://www.xvideos.com/video.${vid.xvId}/`,
+    categoria: vid.categoria,
     thumb: vid.thumb
   }));
 
