@@ -93,14 +93,14 @@
 </head>
 <body>
   <header>
-    <a href="/" class="logo">MARLEY<span style="color:#fff">VIDEOS</span></a>
+    <a href="/" class="logo">MARLEY<span style="color:#fff">HUB</span></a>
   </header>
 
   <div class="container">
     <a href="/" class="back-link">← Voltar ao Catálogo</a>
 
     <div class="player-wrapper">
-      <iframe id="videoPlayer" src="" allowfullscreen scrolling="no" allow="autoplay; fullscreen"></iframe>
+      <iframe id="videoPlayer" title="Reprodutor de vídeo" allowfullscreen scrolling="no" allow="autoplay; fullscreen"></iframe>
     </div>
 
     <div class="video-info">
@@ -117,9 +117,12 @@
       // Validação básica de domínio permitido
       try {
         const parsed = new URL(url);
-        if (parsed.hostname.includes('xvideos.com')) {
+        if (['https://www.xvideos.com', 'https://xvideos.com'].includes(parsed.origin)
+            && !parsed.username && !parsed.password
+            && /^\/(?:embedframe\/|video\.)[a-z0-9]+\/?$/i.test(parsed.pathname)) {
           document.getElementById('videoTitle').textContent = title;
-          document.getElementById('videoPlayer').src = url;
+          document.getElementById('videoPlayer').src =
+            'https://www.xvideos.com/embedframe/' + parsed.pathname.split(/[/.]/)[2];
         } else {
           document.getElementById('videoTitle').textContent = 'URL de vídeo não permitida.';
         }

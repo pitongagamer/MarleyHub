@@ -1,0 +1,8 @@
+[build]
+  command = "node build.js"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/videos"
+  to = "/.netlify/functions/videos"
+  status = 200

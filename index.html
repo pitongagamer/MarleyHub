@@ -124,42 +124,6 @@
       color: var(--ph-orange);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .btn-upload {
-      background-color: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .btn-upload:hover {
-      background-color: rgba(255, 255, 255, 0.15);
-    }
-
-    .btn-login {
-      color: var(--text-white);
-      font-size: 13px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .btn-login:hover {
-      color: var(--ph-orange);
-    }
-
-    /* BARRA DE NAVEGAÇÃO SECUNDÁRIA */
     .main-nav {
       background-color: var(--bg-nav);
       border-bottom: 1px solid var(--border-color);
@@ -192,108 +156,7 @@
       border-bottom-color: var(--ph-orange);
     }
 
-    /* BANNER DE ANÚNCIO */
-    .promo-banner {
-      background: linear-gradient(135deg, #161616 0%, #201300 100%);
-      border-bottom: 2px solid var(--ph-orange);
-      padding: 24px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .promo-content {
-      max-width: 1300px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .promo-text-group {
-      text-align: left;
-    }
-
-    .promo-tag {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--ph-orange);
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .promo-title {
-      font-size: 26px;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: -0.5px;
-    }
-
-    .promo-title span {
-      color: var(--ph-orange);
-    }
-
-    .btn-continue {
-      background-color: var(--ph-orange);
-      color: #000000;
-      border: none;
-      padding: 12px 28px;
-      font-size: 15px;
-      font-weight: 800;
-      border-radius: 6px;
-      cursor: pointer;
-      text-transform: uppercase;
-      transition: background 0.2s, transform 0.1s;
-      box-shadow: 0 4px 15px rgba(255, 144, 0, 0.3);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-continue:hover {
-      background-color: var(--ph-orange-hover);
-      transform: scale(1.03);
-    }
-
-    /* PÍLULAS DE CATEGORIAS RÁPIDAS */
-    .quick-tags {
-      max-width: 1500px;
-      margin: 16px auto 0;
-      padding: 0 24px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .quick-tags::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tag-pill {
-      background-color: #1a1a1a;
-      color: #cfcfcf;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      border: 1px solid var(--border-color);
-      transition: all 0.2s;
-    }
-
-    .tag-pill:hover {
-      background-color: var(--ph-orange);
-      color: #000;
-      border-color: var(--ph-orange);
-    }
-
-    /* CONTAINER PRINCIPAL */
+    /* CATÁLOGO */
     .wrapper {
       max-width: 1500px;
       margin: 0 auto;
@@ -615,16 +478,6 @@
       .search-bar {
         max-width: 100%;
       }
-      .header-actions {
-        justify-content: flex-end;
-      }
-      .promo-content {
-        flex-direction: column;
-        text-align: center;
-      }
-      .promo-text-group {
-        text-align: center;
-      }
       .wrapper {
         padding: 16px 12px;
       }
@@ -639,6 +492,20 @@
         font-size: 12px;
       }
     }
+    .header-left, .search-bar, .search-bar input { min-width: 0; }
+    .ad-overlay-bar { right: 62px; }
+    .modal-content { max-width: min(1000px, 165dvh); }
+    .video-item { padding: 0; text-align: left; color: inherit; font: inherit; min-width: 0; }
+    :focus-visible { outline: 3px solid var(--ph-orange); outline-offset: 2px; }
+    .section-bar { flex-wrap: wrap; gap: 10px; }
+    #count { color: #ccc; font-size: 14px; }
+    @media (max-width: 768px) {
+      .top-header { position: static; }
+      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-nav { padding-inline: 12px; }
+      .section-bar h1 { font-size: 18px; }
+      .ad-overlay-bar { top: auto; bottom: 8px; right: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -646,59 +513,27 @@
   <!-- TOPO -->
   <header class="top-header">
     <div class="header-left">
-      <a href="#" class="logo">Marley<span>Hub</span></a>
+      <a href="#inicio" class="logo">Marley<span>Hub</span></a>
 
       <div class="search-bar">
-        <input type="text" id="search-input" placeholder="Pesquisar vídeos...">
-        <button type="button" id="search-btn">🔍</button>
+        <input type="search" aria-label="Pesquisar vídeos" id="search-input" placeholder="Pesquisar vídeos...">
+        <button type="button" id="search-btn" aria-label="Pesquisar">🔍</button>
       </div>
     </div>
 
-    <div class="header-actions">
-      <a href="#" class="btn-upload">+ Enviar</a>
-      <a href="#" class="btn-login">Entrar</a>
-    </div>
   </header>
 
-  <!-- MENU DE NAVEGAÇÃO -->
-  <nav class="main-nav">
-    <a href="#" class="active">Início</a>
-    <a href="#">Vídeos</a>
-    <a href="#">Categorias</a>
-    <a href="#">Canais</a>
-    <a href="#">Mais Recentes</a>
+  <nav class="main-nav" aria-label="Catálogo">
+    <a href="#inicio" class="active">Início</a>
+    <a href="#videos">Todos os vídeos</a>
+    <a href="#curtos">Até 15 min</a>
+    <a href="#longos">Acima de 15 min</a>
   </nav>
-
-  <!-- BANNER DE ANÚNCIO -->
-  <div class="promo-banner">
-    <div class="promo-content">
-      <div class="promo-text-group">
-        <div class="promo-tag">Destaque Exclusivo</div>
-        <div class="promo-title">ASSISTA FILMES COMPLETOS <span>GRÁTIS</span></div>
-      </div>
-      <a href="#" class="btn-continue">Continue ➔</a>
-    </div>
-  </div>
-
-  <!-- PÍLULAS DE CATEGORIAS RÁPIDAS -->
-  <div class="quick-tags">
-    <a href="#" class="tag-pill">anal caseiro</a>
-    <a href="#" class="tag-pill">facial</a>
-    <a href="#" class="tag-pill">victoria cakes</a>
-    <a href="#" class="tag-pill">riley reid</a>
-    <a href="#" class="tag-pill">video caseiro</a>
-    <a href="#" class="tag-pill">danny mancini</a>
-    <a href="#" class="tag-pill">allan dellon</a>
-    <a href="#" class="tag-pill">ebony anal</a>
-    <a href="#" class="tag-pill">yasmin mineira</a>
-    <a href="#" class="tag-pill">carla morelli</a>
-    <a href="#" class="tag-pill">coco lovelock</a>
-  </div>
 
   <!-- CONTEÚDO -->
   <main class="wrapper">
     <div class="section-bar">
-      <h1>Vídeos em Destaque</h1>
+      <h1>Vídeos em Destaque</h1><span id="count" role="status"></span>
     </div>
 
     <!-- GRADE DINÂMICA DE VÍDEOS -->
@@ -726,14 +561,16 @@
       <div class="modal-video-container">
         <!-- Usaremos um elemento <video> para o anúncio e um <iframe> para o conteúdo principal -->
         <video id="adPlayer" style="display:none;" autoplay muted playsinline></video>
-        <iframe id="videoPlayer" src="" allowfullscreen allow="autoplay; fullscreen"></iframe>
+        <iframe id="videoPlayer" title="Reprodutor de vídeo" allowfullscreen allow="autoplay; fullscreen"></iframe>
       </div>
     </div>
   </div>
 
   <script>
-    let paginaAtual = 1;
-    let carregando = false;
+    let catalogo = null;
+    let limite = 10;
+    let focoAnterior;
+    const modalVideo = document.getElementById('videoModal');
     let contadorCards = 0;
     let timerAnuncio = null;
     let xvIdPendente = '';
@@ -772,7 +609,7 @@
     }
 
     function criarCard(video) {
-      const card = document.createElement('div');
+      const card = document.createElement('button');
       card.className = 'video-item';
       card.addEventListener('click', () => iniciarFluxoVideo(video.xvId));
 
@@ -822,66 +659,88 @@
       return card;
     }
 
-    async function carregarVideos(pagina) {
-      if (carregando) return;
-      carregando = true;
-
-      errorMsg.style.display = 'none';
-      if (pagina === 1) {
-        loadingMsg.style.display = 'block';
-        loadingMsg.textContent = 'Carregando catálogo...';
-      }
-
-      try {
-        const response = await fetch(`/api/videos?page=${pagina}`);
-        if (!response.ok) throw new Error(`Erro HTTP ${response.status}`);
-
-        const data = await response.json();
-        const videos = data.videos || [];
-
-        loadingMsg.style.display = 'none';
-
-        if (pagina === 1 && videos.length === 0) {
-          errorMsg.textContent = 'Nenhum vídeo encontrado.';
-          errorMsg.style.display = 'block';
-          btnMais.style.display = 'none';
-          return;
-        }
-
-        videos.forEach(video => {
-          grid.appendChild(criarCard(video));
-        });
-
-        filtrarVideos();
-
-        if (data.temMais) {
-          btnMais.style.display = 'inline-block';
-        } else {
-          btnMais.style.display = 'none';
-        }
-
-      } catch (error) {
-        console.error('Erro ao carregar vídeos:', error);
-        loadingMsg.style.display = 'none';
-        errorMsg.textContent = 'Não foi possível carregar o catálogo. Tente novamente mais tarde.';
-        errorMsg.style.display = 'block';
-        btnMais.style.display = 'none';
-      } finally {
-        carregando = false;
-      }
-    }
+    const secoes = {
+      '#inicio': 'Vídeos em Destaque',
+      '#videos': 'Todos os vídeos',
+      '#curtos': 'Até 15 min',
+      '#longos': 'Acima de 15 min'
+    };
+    const normalizar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
     function filtrarVideos() {
-      const termo = searchInput.value.toLowerCase().trim();
-      const cards = grid.querySelectorAll('.video-item');
-      cards.forEach(card => {
-        const titulo = card.querySelector('.video-title').textContent.toLowerCase();
-        card.style.display = titulo.includes(termo) ? 'flex' : 'none';
+      if (!catalogo) return;
+      const secao = Object.hasOwn(secoes, location.hash) ? location.hash : '#inicio';
+      const termo = normalizar(searchInput.value);
+      document.querySelector('h1').textContent = termo ? 'Resultados da busca' : secoes[secao];
+      document.querySelectorAll('.main-nav a').forEach(link => {
+        link.classList.toggle('active', link.hash === secao);
+        if (link.hash === secao) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
       });
+      const resultados = catalogo.filter(video => {
+        const segundos = video.duration.split(':').reduce((n, parte) => n * 60 + Number(parte), 0);
+        if (secao === '#curtos' && segundos > 900) return false;
+        if (secao === '#longos' && segundos <= 900) return false;
+        return normalizar(video.title).includes(termo);
+      });
+      const visiveis = secao === '#videos' ? resultados : resultados.slice(0, limite);
+      contadorCards = 0;
+      grid.replaceChildren(...visiveis.map(criarCard));
+      document.getElementById('count').textContent = resultados.length
+        ? `${visiveis.length} de ${resultados.length}`
+        : 'Nenhum resultado. Tente outro termo ou filtro.';
+      btnMais.style.display = visiveis.length < resultados.length ? 'inline-block' : 'none';
     }
 
-    searchInput.addEventListener('input', filtrarVideos);
-    searchBtn.addEventListener('click', filtrarVideos);
+    function buscar() {
+      limite = 10;
+      filtrarVideos();
+    }
+
+    async function carregarVideos() {
+      errorMsg.style.display = 'none';
+      loadingMsg.style.display = 'block';
+      btnMais.style.display = 'none';
+      try {
+        const resposta = await fetch('./catalogo.json', {signal: AbortSignal.timeout(12000)});
+        if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+        const dados = await resposta.json();
+        if (!Array.isArray(dados) || !dados.every(v => v && typeof v.title === 'string'
+          && typeof v.duration === 'string' && /^[a-z0-9]+$/i.test(v.xvId || ''))) {
+          throw new Error('Formato de catálogo inválido');
+        }
+        catalogo = dados;
+        btnMais.textContent = 'Carregar mais vídeos';
+        btnMais.onclick = () => {
+          const inicio = grid.childElementCount;
+          limite += 10;
+          filtrarVideos();
+          grid.children[inicio]?.focus({preventScroll: true});
+        };
+        buscar();
+      } catch (erro) {
+        console.error(erro);
+        errorMsg.textContent = 'Não foi possível carregar o catálogo.';
+        errorMsg.style.display = 'block';
+        btnMais.textContent = 'Tentar novamente';
+        btnMais.style.display = 'inline-block';
+        btnMais.onclick = carregarVideos;
+      } finally {
+        loadingMsg.style.display = 'none';
+      }
+    }
+
+    searchInput.addEventListener('input', buscar);
+    searchBtn.addEventListener('click', buscar);
+    searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') buscar(); });
+    window.addEventListener('hashchange', buscar);
+    document.querySelectorAll('a[href="#inicio"]').forEach(link => {
+      link.onclick = () => {
+        searchInput.value = '';
+        buscar();
+        window.scrollTo(0, 0);
+      };
+    });
 
     // FLUXO DE ANÚNCIO ANTES DO VÍDEO PRINCIPAL
     function iniciarFluxoVideo(xvId) {
@@ -896,10 +755,11 @@
       const timerLabel = document.getElementById('ad-timer-label');
 
       // Reseta estados anteriores
-      videoPlayer.src = '';
+      videoPlayer.removeAttribute('src');
       videoPlayer.style.display = 'none';
       
       // Configura o anúncio
+      adPlayer.onerror = adPlayer.onended = pularAnuncio;
       adPlayer.src = URL_VIDEO_ANUNCIO;
       adPlayer.style.display = 'block';
       adControls.style.display = 'flex';
@@ -908,7 +768,10 @@
       skipBtn.classList.remove('enabled');
       skipBtn.textContent = 'Pular em 5s';
 
+      focoAnterior = document.activeElement;
       modal.style.display = 'flex';
+      for (const el of document.querySelectorAll('header,nav,main')) el.inert = true;
+      modal.querySelector('.close-btn').focus();
       document.body.classList.add('modal-open');
 
       let segundosRestantes = 10;
@@ -941,13 +804,16 @@
     }
 
     function abrirVideoPrincipal() {
+      if (!xvIdPendente) return;
       const adPlayer = document.getElementById('adPlayer');
       const videoPlayer = document.getElementById('videoPlayer');
       const adControls = document.getElementById('ad-controls');
 
       // Para o vídeo do anúncio e esconde os controles dele
       adPlayer.pause();
-      adPlayer.src = '';
+      adPlayer.onerror = adPlayer.onended = null;
+      adPlayer.removeAttribute('src');
+      adPlayer.load();
       adPlayer.style.display = 'none';
       adControls.style.display = 'none';
 
@@ -957,6 +823,10 @@
     }
 
     function fecharModal() {
+      if (modalVideo.style.display !== 'flex') return;
+      xvIdPendente = '';
+      for (const el of document.querySelectorAll('header,nav,main')) el.inert = false;
+      focoAnterior?.focus();
       if (timerAnuncio) clearInterval(timerAnuncio);
       
       const modal = document.getElementById('videoModal');
@@ -965,8 +835,10 @@
       const adControls = document.getElementById('ad-controls');
 
       adPlayer.pause();
-      adPlayer.src = '';
-      videoPlayer.src = '';
+      adPlayer.onerror = adPlayer.onended = null;
+      adPlayer.removeAttribute('src');
+      adPlayer.load();
+      videoPlayer.removeAttribute('src');
       adControls.style.display = 'none';
 
       modal.style.display = 'none';
@@ -986,12 +858,7 @@
       }
     });
 
-    btnMais.addEventListener('click', function () {
-      paginaAtual++;
-      carregarVideos(paginaAtual);
-    });
-
-    carregarVideos(paginaAtual);
+    carregarVideos();
   </script>
 </body>
 </html>
