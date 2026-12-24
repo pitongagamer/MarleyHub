@@ -327,6 +327,20 @@
     }
 
     /* PAGINAÇÃO */
+    #paginas { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+    #paginas button {
+      cursor:pointer; color:#eee; background:#1e1e1e; border:1px solid #424242;
+      border-radius:8px; min-width:42px; min-height:44px; font-size:15px; font-weight:bold;
+    }
+    #paginas [aria-current], #paginas button:hover:not(:disabled) {
+      background:var(--ph-orange); color:#101010; border-color:var(--ph-orange);
+    }
+    #paginas button:disabled { opacity:.4; cursor:default; }
+    @media(max-width:620px) {
+      #paginas { display:grid; grid-template-columns:repeat(5,1fr); width:min(100%,340px); }
+      #paginas button:first-child { grid-column:1/4; grid-row:3; }
+      #paginas button:last-child { grid-column:4/6; grid-row:3; }
+    }
     .pagination-area {
       display: flex;
       justify-content: center;
@@ -552,7 +566,8 @@
     <div id="error-msg" class="error-msg" style="display:none;"></div>
 
     <div class="pagination-area">
-      <button class="btn-load-more" id="load-more" style="display:none;">Carregar Mais Vídeos</button>
+      <nav id="paginas" aria-label="Páginas do catálogo"></nav>
+      <button class="btn-load-more" id="load-more" style="display:none;">Tentar novamente</button>
     </div>
   </main>
 
@@ -577,7 +592,31 @@
 
   <script>
     let catalogo = null;
-    let limite = 10;
+    let paginaAtual = Number(new URLSearchParams(location.search).get('pagina')) || 1;
+    const paginacao = document.getElementById('paginas');
+    const porPagina = 10;
+
+    function mostrarPaginas(total) {
+      paginacao.replaceChildren();
+      if (total < 2) return;
+      function adicionar(rotulo, numero, nome) {
+        const botao = document.createElement('button');
+        botao.textContent = rotulo;
+        botao.setAttribute('aria-label', nome);
+        botao.disabled = numero < 1 || numero > total;
+        if (numero === paginaAtual) botao.setAttribute('aria-current', 'page');
+        botao.onclick = () => {
+          paginaAtual = numero;
+          filtrarVideos();
+          window.scrollTo({top:0, behavior:'instant'});
+          grid.firstElementChild?.focus({preventScroll:true});
+        };
+        paginacao.appendChild(botao);
+      }
+      adicionar('‹ Anterior', paginaAtual-1, 'Página anterior');
+      for (let n=1; n<=total; n++) adicionar(n, n, 'Página ' + n);
+      adicionar('Próxima ›', paginaAtual+1, 'Próxima página');
+    }
     let focoAnterior;
     const modalVideo = document.getElementById('videoModal');
     let timerAnuncio = null;
@@ -676,16 +715,24 @@
         if (secao === '#longos' && segundos <= 900) return false;
         return normalizar(video.title).includes(termo);
       });
-      const visiveis = secao === '#videos' ? resultados : resultados.slice(0, limite);
+      const total = Math.ceil(resultados.length / porPagina);
+      if (!Number.isInteger(paginaAtual) || paginaAtual < 1 || paginaAtual > total) paginaAtual = 1;
+      const inicio = (paginaAtual-1)*porPagina;
+      const visiveis = resultados.slice(inicio, inicio+porPagina);
+      mostrarPaginas(total);
+      const url = new URL(location.href);
+      if (paginaAtual === 1 || termo) url.searchParams.delete('pagina');
+      else url.searchParams.set('pagina', paginaAtual);
+      if (url.href !== location.href) history.replaceState(null, '', url);
       grid.replaceChildren(...visiveis.map(criarCard));
       document.getElementById('count').textContent = resultados.length
-        ? `${visiveis.length} de ${resultados.length}`
+        ? `${inicio+1}–${inicio+visiveis.length} de ${resultados.length}`
         : 'Nenhum resultado. Tente outro termo ou filtro.';
-      btnMais.style.display = visiveis.length < resultados.length ? 'inline-block' : 'none';
+
     }
 
     function buscar() {
-      limite = 10;
+      paginaAtual = 1;
       filtrarVideos();
     }
 
@@ -702,14 +749,7 @@
           throw new Error('Formato de catálogo inválido');
         }
         catalogo = dados;
-        btnMais.textContent = 'Carregar mais vídeos';
-        btnMais.onclick = () => {
-          const inicio = grid.childElementCount;
-          limite += 10;
-          filtrarVideos();
-          grid.children[inicio]?.focus({preventScroll: true});
-        };
-        buscar();
+        filtrarVideos();
       } catch (erro) {
         console.error(erro);
         errorMsg.textContent = 'Não foi possível carregar o catálogo.';
