@@ -14,6 +14,12 @@ app.get('/api/videos', (req, res) => {
   res.status(result.error ? 400 : 200).json(result);
 });
 
+const { capa } = require('./capa');
+app.get('/api/capa', async (req, res) => {
+  const result = await capa(req.query.id);
+  res.status(result.statusCode).set(result.headers).end();
+});
+
 app.listen(PORT, () => {
   console.log(`🚀 MarleyVideos rodando em: http://localhost:${PORT}`);
 });
